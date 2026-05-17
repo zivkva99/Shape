@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Point-top hexagon (shape) with a plus sign (counter) inside -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Hexagon: vertices at 90°, 30°, -30°, -90°, -150°, 150° with r=32 from center (54,54) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,22 L81.71,38 L81.71,70 L54,86 L26.29,70 L26.29,38 Z"/>
+
+    <!-- Plus sign: arm length ±16 from center, bar width 8 -->
+    <path
+        android:fillColor="#1B5E20"
+        android:pathData="M50,38 L58,38 L58,50 L70,50 L70,58 L58,58 L58,70 L50,70 L50,58 L38,58 L38,50 L50,50 Z"/>
+
+</vector>
