@@ -11,3 +11,8 @@ val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "co
 
 val KEY_COUNT = intPreferencesKey("count")
 val KEY_DATE = stringPreferencesKey("date")
+
+val KEY_EX1 = intPreferencesKey("ex_lateral_raise")
+val KEY_EX2 = intPreferencesKey("ex_arm_rotation")
+val KEY_EX3 = intPreferencesKey("ex_situp")
+val KEY_EX4 = intPreferencesKey("ex_pushup")
