@@ -4,6 +4,7 @@ import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.ZoneId
@@ -15,6 +16,9 @@ object NotificationScheduler {
 
     fun schedule(context: Context) {
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        // On API 31+, setExact() throws SecurityException if the user hasn't granted
+        // SCHEDULE_EXACT_ALARM yet. Guard here so the app never crashes on startup.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !alarmManager.canScheduleExactAlarms()) return
         alarmManager.setExact(
             AlarmManager.RTC_WAKEUP,
             nextOccurrence(8, 45),

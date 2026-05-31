@@ -16,6 +16,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.shape.data.dataStore
+import com.shape.notification.NotificationScheduler
 import com.shape.ui.CounterScreen
 import com.shape.ui.theme.ShapeTheme
 
@@ -37,6 +38,12 @@ class MainActivity : ComponentActivity() {
                 CounterScreen(viewModel)
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Reschedule after returning from the SCHEDULE_EXACT_ALARM settings screen.
+        NotificationScheduler.schedule(this)
     }
 
     private fun requestNotificationPermissionIfNeeded() {
