@@ -5,6 +5,7 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import java.time.LocalDateTime
+import java.time.LocalTime
 import java.time.ZoneId
 
 object NotificationScheduler {
@@ -36,8 +37,9 @@ object NotificationScheduler {
     // If that time has already passed today, returns tomorrow's occurrence.
     fun nextOccurrence(hour: Int, minute: Int): Long {
         val now = LocalDateTime.now()
-        var target = now.toLocalDate().atTime(hour, minute)
-        if (!target.isAfter(now)) target = target.plusDays(1)
+        val targetTime = LocalTime.of(hour, minute)
+        val today = now.toLocalDate().atTime(targetTime)
+        val target = if (now.toLocalTime() < targetTime) today else today.plusDays(1)
         return target.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
     }
 
