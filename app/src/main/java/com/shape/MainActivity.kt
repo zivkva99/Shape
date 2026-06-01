@@ -25,6 +25,13 @@ class MainActivity : ComponentActivity() {
     private val requestNotificationPermission =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { /* no-op */ }
 
+    // Used only when opening Settings to grant SCHEDULE_EXACT_ALARM.
+    // Rescheduling here (not in onResume) prevents alarm resets on every app open.
+    private val exactAlarmSettings =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+            NotificationScheduler.schedule(this)
+        }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -38,12 +45,6 @@ class MainActivity : ComponentActivity() {
                 CounterScreen(viewModel)
             }
         }
-    }
-
-    override fun onResume() {
-        super.onResume()
-        // Reschedule after returning from the SCHEDULE_EXACT_ALARM settings screen.
-        NotificationScheduler.schedule(this)
     }
 
     private fun requestNotificationPermissionIfNeeded() {
@@ -73,7 +74,7 @@ class MainActivity : ComponentActivity() {
                 "Please enable \"Alarms & Reminders\" in Settings."
             )
             .setPositiveButton("Open Settings") { _, _ ->
-                startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM))
+                exactAlarmSettings.launch(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM))
             }
             .setNegativeButton("Not now", null)
             .show()
