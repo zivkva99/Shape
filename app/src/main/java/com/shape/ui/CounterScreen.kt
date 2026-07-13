@@ -18,8 +18,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -28,7 +30,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -36,9 +37,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.shape.CounterViewModel
 import com.shape.R
-
-private val GoalGreen = Color(0xFF2E7D32)
-private const val GOAL = 5
+import com.shape.data.GOAL
+import com.shape.ui.theme.GoalGreen
 
 private val exerciseIcons = listOf(
     R.drawable.exercise_weight_side,
@@ -48,7 +48,7 @@ private val exerciseIcons = listOf(
 )
 
 @Composable
-fun CounterScreen(viewModel: CounterViewModel) {
+fun CounterScreen(viewModel: CounterViewModel, onOpenStats: () -> Unit = {}) {
     val count by viewModel.count.collectAsState()
     val exerciseCounts by viewModel.exerciseCounts.collectAsState()
     val goalReached = count >= GOAL
@@ -61,6 +61,19 @@ fun CounterScreen(viewModel: CounterViewModel) {
             .padding(top = 80.dp, bottom = 32.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
+            horizontalArrangement = Arrangement.End
+        ) {
+            IconButton(onClick = onOpenStats) {
+                Icon(
+                    imageVector = Icons.Default.DateRange,
+                    contentDescription = "Your Progress",
+                    tint = GoalGreen
+                )
+            }
+        }
+
         Text(
             text = "Today's Exercises",
             style = MaterialTheme.typography.titleMedium,
